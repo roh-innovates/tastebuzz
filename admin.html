@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TasteBuzz Admin Portal — Kitchen Orders &amp; Menu Manager</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        'cream-deep': '#F3EFE7',
+                        charcoal: '#18181B',
+                        slatecopy: '#52525B',
+                        gold: '#EAB308',
+                        amberhover: '#CA8A04',
+                        warmborder: '#E7E2D8'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Shared Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream text-charcoal min-h-screen flex flex-col">
+
+    <!-- =====================================================================
+         AUTH CHECK LOADING OVERLAY
+         ===================================================================== -->
+    <div id="auth-loading-view" class="flex-1 flex items-center justify-center p-6">
+        <div class="text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-full bg-black p-0.5 ring-2 ring-gold/60 overflow-hidden animate-pulse">
+                <img src="assets/logo.webp" alt="TasteBuzz" class="w-full h-full object-cover rounded-full" />
+            </div>
+            <p class="text-sm text-slatecopy font-medium">Checking TasteBuzz admin session...</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. ADMIN LOGIN VIEW (SHOWN WHEN NOT AUTHENTICATED)
+         ===================================================================== -->
+    <section id="admin-login-view" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-warmborder p-7 sm:p-9 shadow-[0_24px_60px_-28px_rgba(24,24,27,0.2)]">
+            <div class="text-center mb-7">
+                <a href="index.html" class="inline-block">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-black p-0.5 ring-2 ring-gold/60 overflow-hidden shadow-md">
+                        <img src="assets/logo.webp" alt="TasteBuzz Logo" class="w-full h-full object-cover rounded-full" />
+                    </div>
+                </a>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-4">TasteBuzz Admin</h1>
+                <p class="text-xs sm:text-sm text-slatecopy mt-1">Sign in to manage kitchen orders, custom cakes &amp; menu cards</p>
+            </div>
+
+            <!-- Unconfigured Supabase Warning Banner -->
+            <div id="config-warning-banner" class="hidden mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1.5">
+                <p class="font-bold">Supabase Not Configured Yet</p>
+                <p class="leading-relaxed">
+                    Open <code>js/config.js</code> and paste your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>. Follow <code>SUPABASE_SETUP.md</code> to create your admin account in Supabase Authentication.
+                </p>
+            </div>
+
+            <!-- Login Error Box -->
+            <div id="login-error-box" class="hidden mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"></div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Admin Email</label>
+                    <input id="login-email" name="email" type="email" required autocomplete="email"
+                           placeholder="afrozamoni10@gmail.com" class="tb-input" />
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="login-password" name="password" type="password" required autocomplete="current-password"
+                               placeholder="Enter your password" class="tb-input !pr-11" />
+                        <button id="toggle-password-btn" type="button" aria-label="Show or hide password"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-charcoal text-xs font-semibold">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button id="login-submit-btn" type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2 mt-2">
+                    <span>Sign In to Kitchen Dashboard</span>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-warmborder text-center">
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slatecopy hover:text-charcoal transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Return to TasteBuzz Storefront</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. PROTECTED ADMIN DASHBOARD VIEW
+         ===================================================================== -->
+    <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col">
+        <!-- Top Admin Navigation Header -->
+        <header class="sticky top-0 z-30 bg-charcoal text-white border-b border-zinc-800 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4.5rem] py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-black p-0.5 ring-2 ring-gold/60 overflow-hidden shrink-0">
+                        <img src="assets/logo.webp" alt="TasteBuzz" class="w-full h-full object-cover rounded-full" />
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif text-lg sm:text-xl font-bold leading-none">TasteBuzz</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider bg-gold text-charcoal px-2 py-0.5 rounded-full">Admin</span>
+                        </div>
+                        <p id="admin-user-email" class="text-[11px] text-zinc-400 mt-0.5">Signed in</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button id="refresh-data-btn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-700 text-xs font-semibold text-zinc-200 hover:border-gold hover:text-gold transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span class="hidden sm:inline">Refresh</span>
+                    </button>
+
+                    <a href="index.html" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-700 text-xs font-semibold text-zinc-200 hover:border-white hover:text-white transition-colors">
+                        <span>Live Storefront</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+
+                    <button id="admin-logout-btn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-red-500/15 border border-red-500/30 text-xs font-semibold text-red-300 hover:bg-red-500 hover:text-white transition-colors">
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <!-- Dashboard Summary KPI Cards -->
+            <section aria-label="Kitchen summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white rounded-2xl border border-warmborder p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slatecopy">Total Orders</span>
+                        <span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-charcoal">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="stat-total-orders" class="font-serif text-3xl font-bold text-charcoal mt-3">0</p>
+                    <p id="stat-orders-sub" class="text-xs text-slatecopy mt-1">Regular &amp; Custom Cakes</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-warmborder p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slatecopy">Pending Orders</span>
+                        <span class="w-9 h-9 rounded-full bg-amber-50 flex items-center justify-center text-amberhover">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="stat-pending-orders" class="font-serif text-3xl font-bold text-amberhover mt-3">0</p>
+                    <p class="text-xs text-slatecopy mt-1">Awaiting confirmation</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-warmborder p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slatecopy">Total Revenue</span>
+                        <span class="w-9 h-9 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-700 font-bold text-sm">
+                            &#2547;
+                        </span>
+                    </div>
+                    <p id="stat-total-revenue" class="font-serif text-3xl font-bold text-charcoal mt-3">&#2547; 0</p>
+                    <p class="text-xs text-slatecopy mt-1">Excludes cancelled orders</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-warmborder p-5 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slatecopy">Active Menu Items</span>
+                        <span class="w-9 h-9 rounded-full bg-gold/20 flex items-center justify-center text-amberhover">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="stat-active-menu" class="font-serif text-3xl font-bold text-charcoal mt-3">0</p>
+                    <p id="stat-menu-sub" class="text-xs text-slatecopy mt-1">Visible on storefront</p>
+                </div>
+            </section>
+
+            <!-- Primary Admin Tab Switcher -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warmborder pb-4">
+                <div class="inline-flex bg-white p-1.5 rounded-full border border-warmborder self-start">
+                    <button id="tab-btn-orders" type="button" data-admin-tab="orders"
+                            class="admin-tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-charcoal text-white transition-all">
+                        Orders Management
+                    </button>
+                    <button id="tab-btn-menu" type="button" data-admin-tab="menu"
+                            class="admin-tab-btn px-5 py-2 rounded-full text-sm font-semibold text-slatecopy hover:text-charcoal transition-all">
+                        Menu / Food Cards
+                    </button>
+                </div>
+
+                <button id="open-add-dish-btn" type="button" class="btn-gold px-5 py-2.5 rounded-full text-sm inline-flex items-center gap-2 self-start sm:self-auto shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Add New Food Card</span>
+                </button>
+            </div>
+
+            <!-- ===============================================================
+                 TAB 1: ORDERS MANAGEMENT
+                 =============================================================== -->
+            <section id="tab-panel-orders" class="space-y-5">
+                <!-- Filters Bar -->
+                <div class="bg-white rounded-2xl border border-warmborder p-4 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Status Pills -->
+                        <div id="order-status-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                            <button type="button" data-order-status="All" class="filter-pill active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">All</button>
+                            <button type="button" data-order-status="Pending" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Pending</button>
+                            <button type="button" data-order-status="Confirmed" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Confirmed</button>
+                            <button type="button" data-order-status="Cooking" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Cooking</button>
+                            <button type="button" data-order-status="Out for Delivery" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Out for Delivery</button>
+                            <button type="button" data-order-status="Delivered" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Delivered</button>
+                            <button type="button" data-order-status="Cancelled" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Cancelled</button>
+                        </div>
+
+                        <!-- Type & Search Controls -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                            <select id="order-type-filter" aria-label="Filter by order type" class="tb-input !py-2 !text-xs sm:w-40">
+                                <option value="all">All Order Types</option>
+                                <option value="regular">Regular Orders</option>
+                                <option value="custom_cake">Custom Cakes</option>
+                            </select>
+                            <input id="order-search-input" type="search" placeholder="Search ID, name, phone..."
+                                   class="tb-input !py-2 !text-xs sm:w-56" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders List Container -->
+                <div id="orders-list-container" class="space-y-4">
+                    <div class="bg-white rounded-2xl border border-warmborder p-10 text-center text-sm text-slatecopy">
+                        Loading kitchen orders...
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 TAB 2: MENU / FOOD CARD MANAGER (FULL CRUD)
+                 =============================================================== -->
+            <section id="tab-panel-menu" class="hidden space-y-5">
+                <!-- Menu Filter Bar -->
+                <div class="bg-white rounded-2xl border border-warmborder p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div id="admin-menu-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                        <button type="button" data-admin-cat="All" class="filter-pill active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">All Categories</button>
+                        <button type="button" data-admin-cat="Homestyle Meals" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Homestyle Meals</button>
+                        <button type="button" data-admin-cat="Fast Food & Snacks" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Fast Food &amp; Snacks</button>
+                        <button type="button" data-admin-cat="Custom Cakes" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Custom Cakes</button>
+                        <button type="button" data-admin-cat="Desserts & Pithas" class="filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Desserts &amp; Pithas</button>
+                    </div>
+                    <input id="admin-menu-search" type="search" placeholder="Search food cards..."
+                           class="tb-input !py-2 !text-xs lg:w-64" />
+                </div>
+
+                <!-- Food Cards Admin Grid -->
+                <div id="admin-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full bg-white rounded-2xl border border-warmborder p-10 text-center text-sm text-slatecopy">
+                        Loading menu items...
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         ADD / EDIT FOOD CARD MODAL
+         ===================================================================== -->
+    <div id="dish-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dish-modal-title">
+        <div class="modal-animate bg-white rounded-3xl border border-warmborder max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-white px-6 py-5 border-b border-warmborder flex items-center justify-between z-10">
+                <div>
+                    <h2 id="dish-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Add New Food Card</h2>
+                    <p class="text-xs text-slatecopy mt-0.5">Changes update the public TasteBuzz menu immediately.</p>
+                </div>
+                <button id="close-dish-modal-btn" type="button" aria-label="Close modal"
+                        class="w-9 h-9 rounded-full border border-warmborder flex items-center justify-center text-slatecopy hover:text-charcoal hover:border-charcoal">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="dish-form" class="p-6 space-y-4">
+                <input type="hidden" id="dish-id" name="id" />
+
+                <div>
+                    <label for="dish-name" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Food Name *</label>
+                    <input id="dish-name" name="name" type="text" required placeholder="e.g., Signature Morog Polao" class="tb-input" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="dish-category" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Category *</label>
+                        <select id="dish-category" name="category" required class="tb-input">
+                            <option value="Homestyle Meals">Homestyle Meals</option>
+                            <option value="Fast Food & Snacks">Fast Food &amp; Snacks</option>
+                            <option value="Custom Cakes">Custom Cakes</option>
+                            <option value="Desserts & Pithas">Desserts &amp; Pithas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="dish-price" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Price (BDT &#2547;) *</label>
+                        <input id="dish-price" name="price" type="number" min="0" step="1" required placeholder="260" class="tb-input" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="dish-description" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5">Short Description (1&ndash;2 lines) *</label>
+                    <textarea id="dish-description" name="description" rows="3" required
+                              placeholder="Describe the flavors, ingredients, and serving size..." class="tb-input resize-none"></textarea>
+                </div>
+
+                <!-- Image Upload to Supabase Storage OR Paste URL -->
+                <div class="bg-cream rounded-2xl border border-warmborder p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-charcoal">Dish Photography</span>
+                        <span class="text-[11px] text-slatecopy">Uploads to <code>food-images</code> bucket</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <div id="dish-image-preview-box" class="w-28 aspect-[4/3] rounded-xl overflow-hidden border border-warmborder bg-white shrink-0 flex items-center justify-center text-[11px] text-zinc-400">
+                            No Photo
+                        </div>
+                        <div class="flex-1 w-full space-y-2.5">
+                            <div>
+                                <label for="dish-image-file" class="block text-xs font-medium text-slatecopy mb-1">Upload Image File (JPG, PNG, WebP &mdash; max 5MB)</label>
+                                <input id="dish-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+                                       class="block w-full text-xs text-slatecopy file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-charcoal file:text-white hover:file:bg-amberhover cursor-pointer" />
+                            </div>
+                            <div class="relative flex items-center">
+                                <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">OR PASTE URL / ASSET PATH</span>
+                            </div>
+                            <input id="dish-image-url" name="image_url" type="text"
+                                   placeholder="https://... or assets/morogPolaw.webp" class="tb-input !py-2 !text-xs" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visibility & Featured Toggles -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-warmborder bg-cream/50 cursor-pointer">
+                        <div>
+                            <span class="block text-xs font-bold text-charcoal">Available on Menu</span>
+                            <span class="block text-[11px] text-slatecopy">Show publicly for ordering</span>
+                        </div>
+                        <span class="tb-switch">
+                            <input id="dish-available" name="is_available" type="checkbox" checked />
+                            <span class="tb-switch-track"></span>
+                        </span>
+                    </label>
+
+                    <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-warmborder bg-cream/50 cursor-pointer">
+                        <div>
+                            <span class="block text-xs font-bold text-charcoal">House Favorite</span>
+                            <span class="block text-[11px] text-slatecopy">Feature in Homepage Spotlight</span>
+                        </div>
+                        <span class="tb-switch">
+                            <input id="dish-featured" name="is_featured" type="checkbox" />
+                            <span class="tb-switch-track"></span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-warmborder">
+                    <button id="cancel-dish-modal-btn" type="button"
+                            class="px-5 py-2.5 rounded-full border border-warmborder text-sm font-semibold text-slatecopy hover:text-charcoal hover:bg-cream transition-colors">
+                        Cancel
+                    </button>
+                    <button id="save-dish-btn" type="submit" class="btn-gold px-7 py-2.5 rounded-full text-sm font-bold">
+                        <span>Save Food Card</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DELETE CONFIRMATION MODAL
+         ===================================================================== -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="modal-animate bg-white rounded-3xl border border-warmborder max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal">Delete Food Card?</h3>
+            <p class="text-sm text-slatecopy mt-1.5">
+                Are you sure you want to permanently remove <strong id="delete-dish-name" class="text-charcoal"></strong> from your TasteBuzz menu?
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-3">
+                <button id="cancel-delete-btn" type="button"
+                        class="px-5 py-2.5 rounded-full border border-warmborder text-sm font-semibold text-charcoal hover:bg-cream">
+                    Cancel
+                </button>
+                <button id="confirm-delete-btn" type="button"
+                        class="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">
+                    Delete Dish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="admin-toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Supabase JS v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

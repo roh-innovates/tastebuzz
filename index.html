@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TasteBuzz — Where Every Meal Feels Like Home | Online Home Kitchen in Shibganj</title>
+    <meta name="description" content="TasteBuzz is a 100% online homemade food delivery and custom cake home kitchen in Shibganj, Bangladesh, cooked with love by Afroza Rahman Chowdhury." />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans + Bangla (Noto Serif Bengali & Hind Siliguri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        'cream-deep': '#F3EFE7',
+                        charcoal: '#18181B',
+                        slatecopy: '#52525B',
+                        gold: '#EAB308',
+                        amberhover: '#CA8A04',
+                        warmborder: '#E7E2D8'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Noto Serif Bengali"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Custom Editorial Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream text-charcoal selection:bg-gold/30 selection:text-charcoal">
+
+    <!-- =====================================================================
+         1. TOP UTILITY BAR
+         ===================================================================== -->
+    <div class="bg-charcoal text-zinc-200 text-xs border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="text-center sm:text-left tracking-wide text-zinc-300">
+                <span class="text-gold font-medium" data-i18n="util.tagline">Where Every Meal Feels Like Home</span>
+                <span class="mx-2 text-zinc-600">&bull;</span>
+                <span data-i18n="util.online">100% Online Home Kitchen</span>
+                <span class="mx-2 text-zinc-600 hidden sm:inline">&bull;</span>
+                <span class="block sm:inline text-zinc-400 sm:text-zinc-300" data-i18n="util.area">Serving Shibganj, Bangladesh</span>
+            </p>
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="https://www.facebook.com/people/TasteBuzz/61583235643866/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-gold transition-colors">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/>
+                    </svg>
+                    <span data-i18n="util.facebook">Facebook</span>
+                </a>
+                <span class="text-zinc-700">|</span>
+                <a href="#custom-cakes" data-whatsapp-link="Hi TasteBuzz! I would like to place an online food order in Shibganj." data-i18n-wa-key="util.wa_default_msg"
+                   class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-gold transition-colors">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 005.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.84h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.69.97.98-3.6-.23-.37a9.89 9.89 0 01-1.51-5.29c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 012.89 7c0 5.46-4.44 9.87-9.95 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                    </svg>
+                    <span data-i18n="util.whatsapp">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. STICKY NAVBAR (WITH BILINGUAL EN | বাংলা SWITCHER)
+         ===================================================================== -->
+    <header id="site-navbar" class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-warmborder/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2">
+                <!-- Brand Circular Badge Logo -->
+                <a href="#home" class="flex items-center gap-3 group min-w-0">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black p-0.5 ring-2 ring-gold/50 group-hover:ring-gold transition-all overflow-hidden shadow-sm shrink-0">
+                        <img src="assets/logo.webp" alt="TasteBuzz Logo" class="w-full h-full object-cover rounded-full" />
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-serif text-lg sm:text-2xl font-bold tracking-tight text-charcoal leading-none">TasteBuzz</span>
+                        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-slatecopy font-medium mt-1 truncate" data-i18n="nav.subtitle">Online Home Kitchen</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slatecopy">
+                    <a href="#home" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.home">Home</a>
+                    <a href="#menu" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.menu">Menu</a>
+                    <a href="#custom-cakes" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.cakes">Custom Cakes</a>
+                    <a href="#story" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.story">Our Story</a>
+                    <a href="#reviews" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.reviews">Reviews</a>
+                </nav>
+
+                <!-- Language Switcher, Cart Trigger & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Bilingual Language Switcher (Default: EN, click বাংলা to switch) -->
+                    <div class="lang-toggle" role="group" aria-label="Switch language between English and Bangla">
+                        <button type="button" data-lang-option="en" class="lang-toggle-btn is-active" aria-pressed="true">EN</button>
+                        <button type="button" data-lang-option="bn" class="lang-toggle-btn" aria-pressed="false">&#2476;&#2494;&#2434;&#2482;&#2494;</button>
+                    </div>
+
+                    <button id="open-cart-btn" type="button" aria-label="Open shopping cart"
+                            class="inline-flex items-center gap-2 bg-white hover:bg-charcoal hover:text-white text-charcoal border border-warmborder hover:border-charcoal px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all duration-200">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span class="hidden sm:inline" data-i18n="nav.cart_btn">Your Order</span>
+                        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[1.35rem] h-[1.35rem] px-1.5 rounded-full bg-gold text-charcoal text-xs font-bold">0</span>
+                    </button>
+
+                    <!-- Mobile Nav Toggle -->
+                    <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-warmborder bg-white text-charcoal hover:border-charcoal transition-colors">
+                        <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-warmborder shadow-lg">
+            <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-3 text-base font-medium text-charcoal">
+                <a href="#home" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.home">Home</a>
+                <a href="#menu" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.menu">Menu</a>
+                <a href="#custom-cakes" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.cakes">Custom Cakes</a>
+                <a href="#story" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.story">Our Story</a>
+                <a href="#reviews" class="mobile-nav-link py-2" data-i18n="nav.reviews">Reviews</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             3. EDITORIAL HERO SECTION
+             ===================================================================== -->
+        <section id="home" class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Editorial Typography -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="editorial-eyebrow" data-i18n="hero.eyebrow">100% Online Home Kitchen &bull; Shibganj</div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-bold text-charcoal leading-[1.12] tracking-tight" data-i18n-html="hero.title_html">
+                            Where Every Meal <span class="italic font-semibold text-amberhover">Feels Like Home</span>
+                        </h1>
+
+                        <p class="font-serif italic text-lg sm:text-xl text-charcoal/85" data-i18n="hero.subtagline">
+                            &ldquo;Homemade food cooked with love&rdquo;
+                        </p>
+
+                        <p class="text-slatecopy text-base sm:text-lg leading-relaxed max-w-xl" data-i18n-html="hero.intro_html">
+                            Freshly prepared Bangladeshi homestyle platters, comforting evening snacks, traditional pithas, and bespoke celebration cakes &mdash; cooked to order in <strong class="font-semibold text-charcoal">Afroza Rahman Chowdhury&rsquo;s</strong> home kitchen and delivered straight to your doorstep across Shibganj.
+                        </p>
+
+                        <!-- Dual CTAs -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#menu" class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base shadow-sm">
+                                <span data-i18n="hero.cta_menu">Explore Menu</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+                            <a href="#custom-cakes" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white transition-all duration-200">
+                                <span data-i18n="hero.cta_cake">Custom Cake Order</span>
+                            </a>
+                        </div>
+
+                        <!-- Editorial Kitchen Promises -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-warmborder max-w-lg">
+                            <div>
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal" data-i18n="hero.stat1_val">100%</p>
+                                <p class="text-xs text-slatecopy mt-0.5 leading-snug" data-i18n="hero.stat1_lbl">Online Home Delivery</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal" data-i18n="hero.stat2_val">Fresh</p>
+                                <p class="text-xs text-slatecopy mt-0.5 leading-snug" data-i18n="hero.stat2_lbl">Cooked to Order Daily</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal" data-i18n="hero.stat3_val">Shibganj</p>
+                                <p class="text-xs text-slatecopy mt-0.5 leading-snug" data-i18n="hero.stat3_lbl">Doorstep Home Service</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Photography-First Composition -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-3xl overflow-hidden bg-white p-2.5 sm:p-3 border border-warmborder shadow-[0_24px_60px_-25px_rgba(24,24,27,0.22)]">
+                            <div class="aspect-[4/3] sm:aspect-[1/1] lg:aspect-[5/4] rounded-2xl overflow-hidden bg-cream-deep">
+                                <img src="assets/largeMorogPolaw.webp"
+                                     alt="Homemade Royal Morog Polao platter with chicken roast, shami kababs, boiled eggs, and fried onions by TasteBuzz"
+                                     class="w-full h-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- Subtle Editorial Floating Dish Inset -->
+                        <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-sm border border-warmborder rounded-2xl p-3 pr-5 shadow-xl absolute -bottom-5 -left-5 max-w-xs">
+                            <img src="assets/morogPolawPlatters.webp"
+                                 alt="Family Morog Polao and Egg Roast sharing platters"
+                                 class="w-16 h-16 rounded-xl object-cover shrink-0 border border-warmborder" />
+                            <div>
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-amberhover" data-i18n="hero.inset_tag">Kitchen Favorite</span>
+                                <p class="font-serif font-semibold text-sm text-charcoal leading-snug mt-0.5" data-i18n="hero.inset_title">Homestyle Platters &amp; Handcrafted Cakes</p>
+                                <p class="text-[11px] text-slatecopy mt-0.5" data-i18n="hero.inset_sub">Zero preservatives &bull; Delivered hot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. EXPLORE BY CATEGORY STRIP
+             ===================================================================== -->
+        <section class="py-14 sm:py-20 border-t border-warmborder/80 bg-white/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="editorial-eyebrow mb-3" data-i18n="cat.eyebrow">Browse the Kitchen</div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="cat.title">Explore by Category</h2>
+                    </div>
+                    <p class="text-sm text-slatecopy max-w-md" data-i18n="cat.subtitle">
+                        Tap any kitchen collection below to filter our fresh online menu instantly.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category 1: Homestyle Meals -->
+                    <button type="button" data-category-card="Homestyle Meals"
+                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
+                            <img src="assets/khichuriPlatter.webp" alt="Homestyle Bengali Bhuna Khichuri and Meat Platter"
+                                 loading="lazy" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/15 to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal text-[11px] font-semibold px-2.5 py-1 rounded-full" data-i18n="cat.c1_badge">
+                                Signature Meals
+                            </span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-amberhover transition-colors" data-i18n="cat.c1_title">Homestyle Meals</h3>
+                                <p class="text-xs text-slatecopy mt-0.5" data-i18n="cat.c1_desc">Morog Polao, Khichuri, Bhuna &amp; Platters</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal group-hover:bg-gold transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Category 2: Fast Food & Snacks -->
+                    <button type="button" data-category-card="Fast Food & Snacks"
+                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
+                            <img src="assets/pizza2.webp" alt="Homemade Pepperoni and Chicken Cheese Pizza"
+                                 loading="lazy" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/15 to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal text-[11px] font-semibold px-2.5 py-1 rounded-full" data-i18n="cat.c2_badge">
+                                Evening Cravings
+                            </span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-amberhover transition-colors" data-i18n="cat.c2_title">Fast Food &amp; Snacks</h3>
+                                <p class="text-xs text-slatecopy mt-0.5" data-i18n="cat.c2_desc">Homemade Pizza, Momos, Burgers &amp; Pasta</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal group-hover:bg-gold transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Category 3: Custom Cakes -->
+                    <button type="button" data-category-card="Custom Cakes"
+                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
+                            <img src="assets/cake7.webp" alt="Hand-piped Purple Rosette Custom Celebration Cake"
+                                 loading="lazy" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/15 to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal text-[11px] font-semibold px-2.5 py-1 rounded-full" data-i18n="cat.c3_badge">
+                                Home Bakery
+                            </span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-amberhover transition-colors" data-i18n="cat.c3_title">Custom Cakes</h3>
+                                <p class="text-xs text-slatecopy mt-0.5" data-i18n="cat.c3_desc">Malai, Birthday, Anniversary &amp; Haldi Cakes</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal group-hover:bg-gold transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Category 4: Desserts & Pithas -->
+                    <button type="button" data-category-card="Desserts & Pithas"
+                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                        <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
+                            <img src="assets/caramelEggPudding.webp" alt="Glossy Homemade Caramel Egg Pudding"
+                                 loading="lazy" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/15 to-transparent"></div>
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-charcoal text-[11px] font-semibold px-2.5 py-1 rounded-full" data-i18n="cat.c4_badge">
+                                Sweet Traditions
+                            </span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-amberhover transition-colors" data-i18n="cat.c4_title">Desserts &amp; Pithas</h3>
+                                <p class="text-xs text-slatecopy mt-0.5" data-i18n="cat.c4_desc">Caramel Pudding, Patishapta, Falooda &amp; More</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-charcoal group-hover:bg-gold transition-colors shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. HOUSE FAVORITE SPOTLIGHT (DYNAMIC FROM SUPABASE is_featured = true)
+             ===================================================================== -->
+        <section id="featured" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <div class="editorial-eyebrow-center mb-3" data-i18n="spot.eyebrow">Chef&rsquo;s Editorial Picks</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="spot.title">House Favorite Spotlight</h2>
+                    <p class="text-slatecopy text-sm sm:text-base mt-3 leading-relaxed" data-i18n="spot.subtitle">
+                        The dishes Shibganj families order again and again &mdash; handcrafted in small batches right from Afroza&rsquo;s home kitchen.
+                    </p>
+                </div>
+
+                <!-- Dynamically populated by js/app.js -->
+                <div id="featured-spotlight-container" class="space-y-10 sm:space-y-14">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl border border-warmborder p-6 sm:p-8">
+                        <div class="lg:col-span-6 aspect-[4/3] rounded-2xl skeleton-shimmer"></div>
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="h-4 w-32 rounded skeleton-shimmer"></div>
+                            <div class="h-9 w-3/4 rounded skeleton-shimmer"></div>
+                            <div class="h-4 w-full rounded skeleton-shimmer"></div>
+                            <div class="h-4 w-5/6 rounded skeleton-shimmer"></div>
+                            <div class="h-11 w-40 rounded-full skeleton-shimmer mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. INTERACTIVE FILTERABLE MENU SECTION (LIVE FROM SUPABASE)
+             ===================================================================== -->
+        <section id="menu" class="py-16 sm:py-24 bg-white border-y border-warmborder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="editorial-eyebrow mb-3" data-i18n="menu.eyebrow">Freshly Prepared Online Menu</div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="menu.title">Order From Our Home Kitchen</h2>
+                        <p class="text-slatecopy text-sm sm:text-base mt-2.5 max-w-xl" data-i18n="menu.subtitle">
+                            Every dish is cooked fresh after you order. Add your favorites to your order bag and enjoy home delivery anywhere in Shibganj.
+                        </p>
+                    </div>
+                    <div id="menu-source-badge" class="hidden self-start md:self-end text-xs font-medium px-3 py-1.5 rounded-full bg-cream border border-warmborder text-slatecopy"></div>
+                </div>
+
+                <!-- Filter Pills + Live Search Bar -->
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pb-8 mb-8 border-b border-warmborder">
+                    <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist" aria-label="Menu categories">
+                        <button type="button" data-category="All" class="filter-pill active shrink-0 px-4 py-2 rounded-full text-sm font-semibold">All</button>
+                        <button type="button" data-category="Homestyle Meals" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-semibold">Homestyle Meals</button>
+                        <button type="button" data-category="Fast Food & Snacks" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-semibold">Fast Food &amp; Snacks</button>
+                        <button type="button" data-category="Custom Cakes" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-semibold">Custom Cakes</button>
+                        <button type="button" data-category="Desserts & Pithas" class="filter-pill shrink-0 px-4 py-2 rounded-full text-sm font-semibold">Desserts &amp; Pithas</button>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full lg:w-80 shrink-0">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input id="menu-search-input" type="search" placeholder="Search Morog Polao, Pizza, Cake..."
+                               data-i18n-placeholder="menu.search_placeholder"
+                               aria-label="Search menu dishes"
+                               class="tb-input !pl-10 !pr-9 !rounded-full !py-2.5 text-sm bg-cream/60 focus:bg-white" />
+                        <button id="menu-search-clear" type="button" aria-label="Clear search"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-charcoal">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Summary -->
+                <div class="flex items-center justify-between mb-6 text-xs sm:text-sm text-slatecopy">
+                    <p id="menu-results-count" data-i18n="menu.loading">Loading fresh dishes...</p>
+                    <p class="hidden sm:block text-zinc-400" data-i18n="menu.currency_note">All prices in Bangladeshi Taka (BDT &#2547;)</p>
+                </div>
+
+                <!-- 3-Column Responsive Food Card Grid -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <div class="rounded-2xl border border-warmborder overflow-hidden bg-white">
+                        <div class="aspect-[4/3] skeleton-shimmer"></div>
+                        <div class="p-5 space-y-3">
+                            <div class="h-3 w-24 rounded skeleton-shimmer"></div>
+                            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+                            <div class="h-3 w-full rounded skeleton-shimmer"></div>
+                            <div class="h-9 w-full rounded-full skeleton-shimmer mt-4"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl border border-warmborder overflow-hidden bg-white">
+                        <div class="aspect-[4/3] skeleton-shimmer"></div>
+                        <div class="p-5 space-y-3">
+                            <div class="h-3 w-24 rounded skeleton-shimmer"></div>
+                            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+                            <div class="h-3 w-full rounded skeleton-shimmer"></div>
+                            <div class="h-9 w-full rounded-full skeleton-shimmer mt-4"></div>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl border border-warmborder overflow-hidden bg-white">
+                        <div class="aspect-[4/3] skeleton-shimmer"></div>
+                        <div class="p-5 space-y-3">
+                            <div class="h-3 w-24 rounded skeleton-shimmer"></div>
+                            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+                            <div class="h-3 w-full rounded skeleton-shimmer"></div>
+                            <div class="h-9 w-full rounded-full skeleton-shimmer mt-4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Show All / Collapse Toggle -->
+                <div id="menu-expand-wrapper" class="hidden text-center mt-12">
+                    <button id="menu-expand-btn" type="button"
+                            class="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-charcoal text-charcoal hover:bg-charcoal hover:text-white text-sm font-semibold transition-all">
+                        <span>View Full Menu</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="menu-empty-state" class="hidden text-center py-16 px-4 bg-cream rounded-3xl border border-warmborder">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-white border border-warmborder flex items-center justify-center text-amberhover mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="menu.empty_title">No matching dishes found</h3>
+                    <p class="text-slatecopy text-sm mt-2 max-w-md mx-auto" data-i18n="menu.empty_desc">Try searching another dish name or clear your filters to browse all TasteBuzz home-cooked favorites.</p>
+                    <button id="menu-reset-btn" type="button" class="btn-gold mt-5 px-6 py-2.5 rounded-full text-sm" data-i18n="menu.reset_btn">
+                        Show All Dishes
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. CUSTOM CAKE & PRE-ORDER INQUIRY SECTION (WITH REAL CAKE GALLERY)
+             ===================================================================== -->
+        <section id="custom-cakes" class="py-16 sm:py-24 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Left: Bespoke Bakery Intro & Real Cake Portfolio Gallery -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="editorial-eyebrow" data-i18n="cake.eyebrow">Bespoke Home Bakery</div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" data-i18n="cake.title">
+                            Custom Celebration Cakes, Baked Fresh for Your Moment
+                        </h2>
+                        <p class="text-slatecopy text-base leading-relaxed" data-i18n-html="cake.desc_html">
+                            From Shibganj&rsquo;s favorite <strong class="text-charcoal font-semibold">Nut &amp; Malai Cake</strong> and rich chocolate drip cakes to two-tier kids&rsquo; themes, floral birthdays, Gaye Holud edible-photo cakes, and community milestones &mdash; every cake is baked fresh to order at home.
+                        </p>
+                        <p class="text-xs font-medium text-amberhover flex items-center gap-2">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                            </svg>
+                            <span data-i18n="cake.tip">Tap any real TasteBuzz cake below to use it as inspiration in your inquiry form.</span>
+                        </p>
+
+                        <!-- Interactive 9-Cake Real Portfolio Grid -->
+                        <div id="cake-gallery-grid" class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
+                            <button type="button" data-cake-theme="Signature Pink Rosette & Butterfly Malai Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake2.webp" alt="Pink Rosette and Butterfly Celebration Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t1">Rosette Malai</span>
+                            </button>
+                            <button type="button" data-cake-theme="Rich Mocha Chocolate Chip Drip Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake3.webp" alt="Mocha Chocolate Chip Drip Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t2">Mocha Drip</span>
+                            </button>
+                            <button type="button" data-cake-theme="Purple Cascade Rosette & Gold Pearl Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake7.webp" alt="Purple Rosette Gold Pearl Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t3">Purple Rosette</span>
+                            </button>
+                            <button type="button" data-cake-theme="Two-Tier Kids Birthday Theme Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake1.webp" alt="Two-Tier Pastel Blue Kids Birthday Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t4">2-Tier Kids</span>
+                            </button>
+                            <button type="button" data-cake-theme="Pink Ombre Floral & Rose Birthday Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake4.webp" alt="Pink Ombre Floral Birthday Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t5">Floral Ombr&eacute;</span>
+                            </button>
+                            <button type="button" data-cake-theme="Anniversary Red Heart Swirl Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake5.webp" alt="Anniversary Red Heart Swirl Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t6">Anniversary</span>
+                            </button>
+                            <button type="button" data-cake-theme="Sculpted Pastel Butterfly Theme Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/cake6.webp" alt="Sculpted Pastel Butterfly Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t7">Butterfly Shape</span>
+                            </button>
+                            <button type="button" data-cake-theme="Edible Photo Haldi Night Theme Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/customizedCake1.webp" alt="Edible Photo Haldi Night Theme Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t8">Haldi Photo</span>
+                            </button>
+                            <button type="button" data-cake-theme="Corporate & Institutional Milestone Cake" class="cake-tile rounded-xl bg-white aspect-square group text-left">
+                                <img src="assets/customizedCake2.webp" alt="Shibganj Milestone Celebration Custom Cake" loading="lazy" class="w-full h-full object-cover" />
+                                <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-2 text-[10px] sm:text-[11px] font-medium text-white leading-tight" data-i18n="cake.t9">Milestone Print</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Custom Cake Pre-Order Form -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 lg:p-9 shadow-[0_20px_50px_-28px_rgba(24,24,27,0.16)]">
+                            <div class="pb-5 mb-6 border-b border-warmborder">
+                                <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="cake.form_title">Custom Cake Pre-Order Inquiry</h3>
+                                <p class="text-sm text-slatecopy mt-1" data-i18n="cake.form_sub">Pre-order at least 24&ndash;48 hours ahead for custom designs &amp; flavors. Afroza will confirm price and design details directly.</p>
+                            </div>
+
+                            <form id="custom-cake-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="cake-name" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_name">Your Name *</label>
+                                        <input id="cake-name" name="customer_name" type="text" required placeholder="e.g., Sadia Nipa" data-i18n-placeholder="cake.ph_name" class="tb-input" />
+                                    </div>
+                                    <div>
+                                        <label for="cake-phone" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_phone">Phone Number *</label>
+                                        <input id="cake-phone" name="customer_phone" type="tel" required placeholder="01XXXXXXXXX" data-i18n-placeholder="cake.ph_phone" class="tb-input" />
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="cake-date" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_date">Event / Delivery Date *</label>
+                                        <input id="cake-date" name="event_date" type="date" required class="tb-input" />
+                                    </div>
+                                    <div>
+                                        <label for="cake-weight" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_weight">Weight in Pounds *</label>
+                                        <select id="cake-weight" name="weight" required class="tb-input">
+                                            <option value="0.5 lb" data-i18n="cake.w_05">0.5 lb (Mini Celebration)</option>
+                                            <option value="1 lb" selected data-i18n="cake.w_10">1 lb (Standard)</option>
+                                            <option value="1.5 lb" data-i18n="cake.w_15">1.5 lb (Medium)</option>
+                                            <option value="2 lb" data-i18n="cake.w_20">2 lb (Family Party)</option>
+                                            <option value="2.5 lb" data-i18n="cake.w_25">2.5 lb</option>
+                                            <option value="3 lb+ (Multi-Tier)" data-i18n="cake.w_30">3 lb+ (Multi-Tier / Grand Event)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="cake-theme" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_theme">Cake Flavor &amp; Theme *</label>
+                                    <input id="cake-theme" name="theme" type="text" required placeholder="e.g., Signature Nut & Malai Cake, Chocolate Drip, Floral Birthday" data-i18n-placeholder="cake.ph_theme" class="tb-input" />
+                                </div>
+
+                                <div>
+                                    <label for="cake-address" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_address">Delivery Address in Shibganj *</label>
+                                    <input id="cake-address" name="delivery_address" type="text" required placeholder="House, Road / Para, Area in Shibganj" data-i18n-placeholder="cake.ph_address" class="tb-input" />
+                                </div>
+
+                                <div>
+                                    <label for="cake-message" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1.5" data-i18n="cake.lbl_msg">Inscription &amp; Custom Message</label>
+                                    <textarea id="cake-message" name="custom_message" rows="3" placeholder="Name to write on the cake, preferred colors, delivery time, or dietary notes..." data-i18n-placeholder="cake.ph_msg" class="tb-input resize-none"></textarea>
+                                </div>
+
+                                <button id="cake-submit-btn" type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm sm:text-base flex items-center justify-center gap-2 mt-2">
+                                    <span data-i18n="cake.submit_btn">Submit Custom Cake Inquiry</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             9. MEET THE HOME KITCHEN ("COOKED WITH LOVE BY AFROZA RAHMAN CHOWDHURY")
+             ===================================================================== -->
+        <section id="story" class="py-16 sm:py-24 bg-white border-y border-warmborder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <!-- Editorial Portrait -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="rounded-3xl overflow-hidden bg-cream p-3 border border-warmborder shadow-[0_24px_55px_-28px_rgba(24,24,27,0.22)]">
+                            <div class="aspect-square rounded-2xl overflow-hidden bg-cream-deep">
+                                <img src="assets/headCook.webp"
+                                     alt="Afroza Rahman Chowdhury, home chef and baker behind TasteBuzz in Shibganj"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-top" />
+                            </div>
+                        </div>
+
+                        <!-- Brand Seal Emblem (uses assets/logo.png) -->
+                        <div class="flex items-center gap-3 bg-white border border-warmborder rounded-2xl px-4 py-3 shadow-lg absolute -bottom-5 right-4 sm:-right-4">
+                            <img src="assets/logo.png" alt="TasteBuzz Official Home Kitchen Seal" class="w-11 h-11 rounded-full object-contain bg-cream p-0.5 border border-warmborder shrink-0" />
+                            <div>
+                                <p class="font-serif text-sm font-bold text-charcoal leading-tight" data-i18n="story.chef_name">Afroza Rahman Chowdhury</p>
+                                <p class="text-[11px] text-slatecopy" data-i18n="story.chef_role">Founder, Home Chef &amp; Baker</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editorial Kitchen Story -->
+                    <div class="lg:col-span-7 space-y-6 pt-4 lg:pt-0">
+                        <div class="editorial-eyebrow" data-i18n="story.eyebrow">Meet the Home Kitchen</div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" data-i18n="story.title">
+                            Cooked with Love by Afroza Rahman Chowdhury
+                        </h2>
+
+                        <div class="space-y-4 text-slatecopy text-base leading-relaxed">
+                            <p data-i18n="story.p1">
+                                TasteBuzz began with a simple belief: the most memorable meals don&rsquo;t come from hurried commercial kitchens &mdash; they come from a warm home stove, fresh hand-picked spices, and genuine care for the people you are feeding.
+                            </p>
+                            <p data-i18n-html="story.p2_html">
+                                Operating strictly as a <strong class="text-charcoal font-semibold">100% online home kitchen in Shibganj</strong>, Afroza prepares every Morog Polao platter, batch of thin-wrapped momos, oven-hot homemade pizza, traditional pitha, and custom celebration cake strictly to order. Because there is no crowded storefront or sitting inventory, every box leaves the kitchen at peak freshness and arrives straight at your home.
+                            </p>
+                        </div>
+
+                        <!-- Editorial Pillars -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                                <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-base font-bold text-charcoal" data-i18n="story.b1_title">Home-Grade Hygiene</h3>
+                                <p class="text-xs text-slatecopy mt-1 leading-relaxed" data-i18n="story.b1_desc">Prepared in a spotless family kitchen with strict cleanliness at every step.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                                <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-base font-bold text-charcoal" data-i18n="story.b2_title">Made-to-Order Only</h3>
+                                <p class="text-xs text-slatecopy mt-1 leading-relaxed" data-i18n="story.b2_desc">Zero stale display food &mdash; cooked fresh when your online order comes in.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                                <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                </div>
+                                <h3 class="font-serif text-base font-bold text-charcoal" data-i18n="story.b3_title">Pure Ingredients</h3>
+                                <p class="text-xs text-slatecopy mt-1 leading-relaxed" data-i18n="story.b3_desc">Quality oil, real dairy cream, whole spices, and zero artificial tasting shortcuts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             10. CUSTOMER LOVE / TESTIMONIALS GRID
+             ===================================================================== -->
+        <section id="reviews" class="py-16 sm:py-24 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                    <div class="editorial-eyebrow-center mb-3" data-i18n="rev.eyebrow">Customer Love</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="rev.title">What Shibganj Families Say</h2>
+                    <p class="text-slatecopy text-sm sm:text-base mt-3" data-i18n="rev.subtitle">
+                        Real stories from neighbors and families who celebrate birthdays, family dinners, and evening cravings with TasteBuzz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Review 1: Sadia Nipa -->
+                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-charcoal leading-relaxed" data-i18n="rev.r1_quote">
+                                &ldquo;I&rsquo;ve tried their Momos, Falooda, Cake, and Pasta &mdash; every single item exceeded expectations! The momos have a wonderfully thin wrap with juicy filling, and everything tastes so healthy, fresh, and genuinely homemade.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-warmborder flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal" data-i18n="rev.r1_name">Sadia Nipa</p>
+                                <p class="text-xs text-slatecopy" data-i18n="rev.r1_item">Momos, Falooda, Cake &amp; Pasta</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amberhover bg-gold/15 px-2.5 py-1 rounded-full" data-i18n="rev.loc">Shibganj</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 2: Anika Tabassum -->
+                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-charcoal leading-relaxed" data-i18n="rev.r2_quote">
+                                &ldquo;The Signature Nut &amp; Malai Cake is unforgettable &mdash; so moist, richly creamy, and balanced with crunchy nuts. Easily the most recommended homemade cake in Shibganj!&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-warmborder flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal" data-i18n="rev.r2_name">Anika Tabassum</p>
+                                <p class="text-xs text-slatecopy" data-i18n="rev.r2_item">Nut &amp; Malai Cake</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amberhover bg-gold/15 px-2.5 py-1 rounded-full" data-i18n="rev.loc">Shibganj</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 3: Verified Pizza Review -->
+                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-charcoal leading-relaxed" data-i18n="rev.r3_quote">
+                                &ldquo;Absolutely delicious! The pizza was fresh, hot, and full of flavor. The crust was perfectly crispy on the outside and soft inside.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-warmborder flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal" data-i18n="rev.r3_name">Verified Pizza Review</p>
+                                <p class="text-xs text-slatecopy" data-i18n="rev.r3_item">Homemade Cheese Pizza</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amberhover bg-gold/15 px-2.5 py-1 rounded-full" data-i18n="rev.verified_badge">Verified Order</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 4: Mehedi Hassan -->
+                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm lg:col-span-1">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-charcoal leading-relaxed" data-i18n="rev.r4_quote">
+                                &ldquo;Tastes better than a caf&eacute;. You can tell right away it&rsquo;s freshly prepared with real ingredients and care rather than rushed restaurant shortcuts.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-warmborder flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal" data-i18n="rev.r4_name">Mehedi Hassan</p>
+                                <p class="text-xs text-slatecopy" data-i18n="rev.r4_item">Regular TasteBuzz Customer</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amberhover bg-gold/15 px-2.5 py-1 rounded-full" data-i18n="rev.loc">Shibganj</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 5: Imtiaz Ahmmed -->
+                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm md:col-span-1 lg:col-span-2">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
+                                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-charcoal leading-relaxed" data-i18n="rev.r5_quote">
+                                &ldquo;Truly family-approved homemade taste right here in Shibganj. Whenever we have guests or want a special meal at home without worrying about hygiene or quality, TasteBuzz is our go-to online kitchen.&rdquo;
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-warmborder flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-charcoal" data-i18n="rev.r5_name">Imtiaz Ahmmed</p>
+                                <p class="text-xs text-slatecopy" data-i18n="rev.r5_item">Family-Approved Homemade Taste</p>
+                            </div>
+                            <span class="text-[11px] font-semibold text-amberhover bg-gold/15 px-2.5 py-1 rounded-full" data-i18n="rev.loc">Shibganj</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             11. HOW ONLINE ORDERING WORKS (3-STEP STRIP)
+             ===================================================================== -->
+        <section class="py-16 sm:py-20 bg-cream-deep border-t border-warmborder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <div class="editorial-eyebrow-center mb-3" data-i18n="how.eyebrow">Simple &amp; 100% Online</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="how.title">How Online Ordering Works</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                        <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s1_num">01</span>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s1_title">Pick Your Dishes</h3>
+                        <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s1_desc">
+                            Explore our homestyle meals, oven-fresh pizzas, momos, pithas, and custom cakes, and add your favorites to your bag.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                        <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s2_num">02</span>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s2_title">Place Your Order Online</h3>
+                        <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s2_desc">
+                            Share your Shibganj delivery location, preferred time, and payment choice (Cash on Delivery, bKash, or Nagad) &mdash; no login needed.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                        <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s3_num">03</span>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s3_title">Freshly Cooked at Home &amp; Delivered to Your Door</h3>
+                        <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s3_desc">
+                            Afroza prepares your meal fresh in her home kitchen and delivers it warm straight to your doorstep in Shibganj.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         12. CHARCOAL EDITORIAL FOOTER
+         ===================================================================== -->
+    <footer class="bg-charcoal text-zinc-300 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-800">
+                <!-- Brand Info -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-full bg-black p-0.5 ring-2 ring-gold/60 overflow-hidden shrink-0">
+                            <img src="assets/logo.webp" alt="TasteBuzz Logo" class="w-full h-full object-cover rounded-full" />
+                        </div>
+                        <div>
+                            <span class="block font-serif text-2xl font-bold text-white leading-none">TasteBuzz</span>
+                            <span class="block text-xs text-gold mt-1" data-i18n="foot.tagline">Where Every Meal Feels Like Home</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-sm" data-i18n-html="foot.desc_html">
+                        Homemade food cooked with love by <span class="text-zinc-200 font-medium">Afroza Rahman Chowdhury</span>. Prepared fresh to order and delivered right to your door.
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-xs font-medium text-gold bg-zinc-900 border border-zinc-800 px-3.5 py-2 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+                        <span data-i18n="foot.badge">100% Online Home Kitchen &bull; Serving Shibganj, Bangladesh</span>
+                    </div>
+                </div>
+
+                <!-- Quick Menu Links -->
+                <div class="md:col-span-3 space-y-3">
+                    <h3 class="font-serif text-base font-semibold text-white" data-i18n="foot.menu_heading">Kitchen Menu</h3>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><button type="button" data-category-card="Homestyle Meals" class="hover:text-gold transition-colors" data-i18n="cat.c1_title">Homestyle Meals</button></li>
+                        <li><button type="button" data-category-card="Fast Food & Snacks" class="hover:text-gold transition-colors" data-i18n="cat.c2_title">Fast Food &amp; Snacks</button></li>
+                        <li><button type="button" data-category-card="Custom Cakes" class="hover:text-gold transition-colors" data-i18n="cat.c3_title">Custom Cakes</button></li>
+                        <li><button type="button" data-category-card="Desserts & Pithas" class="hover:text-gold transition-colors" data-i18n="cat.c4_title">Desserts &amp; Pithas</button></li>
+                        <li><a href="#custom-cakes" class="hover:text-gold transition-colors" data-i18n="foot.cake_link">Custom Cake Pre-Order</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Social -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="font-serif text-base font-semibold text-white" data-i18n="foot.connect_heading">Order &amp; Connect Online</h3>
+                    <p class="text-xs text-zinc-400" data-i18n="foot.online_note">Online orders &amp; home delivery only across Shibganj, Bangladesh.</p>
+                    <ul class="space-y-2.5 text-sm pt-1">
+                        <li>
+                            <a href="mailto:afrozamoni10@gmail.com" class="inline-flex items-center gap-2.5 text-zinc-300 hover:text-gold transition-colors">
+                                <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>afrozamoni10@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/people/TasteBuzz/61583235643866/" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 text-zinc-300 hover:text-gold transition-colors">
+                                <svg class="w-4 h-4 text-gold fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/>
+                                </svg>
+                                <span data-i18n="foot.fb_link">TasteBuzz on Facebook</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#custom-cakes" data-whatsapp-link="Hello TasteBuzz! I'd like to ask about ordering homemade food in Shibganj." data-i18n-wa-key="foot.wa_msg"
+                               class="inline-flex items-center gap-2.5 text-zinc-300 hover:text-gold transition-colors">
+                                <svg class="w-4 h-4 text-gold fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 005.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42z"/>
+                                </svg>
+                                <span data-i18n="foot.wa_link">Message on WhatsApp</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Legal & Discreet Admin Link -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; <span id="footer-year"></span> <span data-i18n="foot.rights">TasteBuzz &bull; Online Home Kitchen, Shibganj, Bangladesh. All rights reserved.</span></p>
+                <a href="admin.html" class="text-zinc-500 hover:text-zinc-300 transition-colors inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    <span data-i18n="foot.admin">Admin Login</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MOBILE FLOATING CART BAR (Visible on small screens when cart > 0)
+         ===================================================================== -->
+    <div id="mobile-cart-bar" class="hidden sm:hidden fixed bottom-4 inset-x-4 z-30">
+        <button id="mobile-cart-bar-btn" type="button"
+                class="w-full btn-charcoal rounded-full px-5 py-3.5 shadow-2xl flex items-center justify-between text-sm">
+            <span class="flex items-center gap-2.5">
+                <span id="mobile-cart-count" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gold text-charcoal text-xs font-bold">0</span>
+                <span data-i18n="cart.mobile_view">View Your Order</span>
+            </span>
+            <span id="mobile-cart-total" class="font-bold text-gold">&#2547; 0</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         7. SLIDE-OVER CART & ONLINE CHECKOUT DRAWER
+         ===================================================================== -->
+    <div id="cart-drawer-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-charcoal/55 backdrop-blur-[2px]" aria-hidden="true">
+        <aside id="cart-drawer-panel" role="dialog" aria-modal="true" aria-label="Shopping Cart and Online Checkout"
+               class="drawer-panel fixed inset-y-0 right-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-l border-warmborder">
+            <!-- Drawer Header -->
+            <div class="px-6 py-5 bg-white border-b border-warmborder flex items-center justify-between shrink-0">
+                <div>
+                    <h2 class="font-serif text-xl font-bold text-charcoal" data-i18n="cart.drawer_title">Your TasteBuzz Order</h2>
+                    <p class="text-xs text-slatecopy mt-0.5" data-i18n="cart.drawer_sub">Freshly cooked at home &bull; Delivery in Shibganj</p>
+                </div>
+                <button id="close-cart-btn" type="button" aria-label="Close cart drawer"
+                        class="w-9 h-9 rounded-full border border-warmborder flex items-center justify-center text-slatecopy hover:text-charcoal hover:border-charcoal transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Drawer Scrollable Body -->
+            <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+                <!-- Empty Cart State -->
+                <div id="cart-empty-state" class="text-center py-14 px-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white border border-warmborder flex items-center justify-center text-amberhover mb-4">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal" data-i18n="cart.empty_title">Your order bag is empty</h3>
+                    <p class="text-sm text-slatecopy mt-2" data-i18n="cart.empty_desc">Add homemade Morog Polao, pizzas, momos, cakes, or pithas from our menu to get started.</p>
+                    <button id="cart-browse-btn" type="button" class="btn-gold mt-6 px-6 py-2.5 rounded-full text-sm" data-i18n="cart.browse_btn">
+                        Browse Menu
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-filled-container" class="hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slatecopy" data-i18n="cart.selected_dishes">Selected Dishes</span>
+                        <button id="clear-cart-btn" type="button" class="text-xs text-red-600 hover:text-red-700 font-medium" data-i18n="cart.clear_btn">Clear Bag</button>
+                    </div>
+
+                    <div id="cart-items-list" class="space-y-3"></div>
+
+                    <!-- Order Totals Summary -->
+                    <div class="bg-white rounded-2xl border border-warmborder p-4 space-y-2 text-sm">
+                        <div class="flex items-center justify-between text-slatecopy">
+                            <span data-i18n="cart.subtotal">Subtotal</span>
+                            <span id="cart-subtotal" class="font-semibold text-charcoal">&#2547; 0</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slatecopy text-xs">
+                            <span data-i18n="cart.delivery_label">Home Delivery (Shibganj)</span>
+                            <span class="text-amberhover font-medium" data-i18n="cart.delivery_note">Confirmed on call/message</span>
+                        </div>
+                        <div class="pt-2.5 border-t border-warmborder flex items-center justify-between text-base font-bold text-charcoal">
+                            <span data-i18n="cart.total">Order Total</span>
+                            <span id="cart-total">&#2547; 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Online Checkout Form -->
+                    <form id="checkout-form" class="bg-white rounded-2xl border border-warmborder p-5 space-y-4">
+                        <div class="pb-3 border-b border-warmborder">
+                            <h3 class="font-serif text-lg font-bold text-charcoal" data-i18n="cart.form_title">Delivery Details</h3>
+                            <p class="text-xs text-slatecopy mt-0.5" data-i18n="cart.form_sub">No account required &mdash; enter your Shibganj delivery details below.</p>
+                        </div>
+
+                        <div>
+                            <label for="checkout-name" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1" data-i18n="cart.lbl_name">Full Name *</label>
+                            <input id="checkout-name" name="customer_name" type="text" required placeholder="Your full name" data-i18n-placeholder="cart.ph_name" class="tb-input" />
+                        </div>
+
+                        <div>
+                            <label for="checkout-phone" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1" data-i18n="cart.lbl_phone">Phone Number *</label>
+                            <input id="checkout-phone" name="customer_phone" type="tel" required placeholder="01XXXXXXXXX" data-i18n-placeholder="cart.ph_phone" class="tb-input" />
+                        </div>
+
+                        <div>
+                            <label for="checkout-address" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1" data-i18n="cart.lbl_address">Delivery Address / Area in Shibganj *</label>
+                            <textarea id="checkout-address" name="delivery_address" rows="2" required placeholder="House, Para / Moholla, Landmark in Shibganj" data-i18n-placeholder="cart.ph_address" class="tb-input resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="checkout-notes" class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-1" data-i18n="cart.lbl_notes">Delivery Notes / Preferred Time</label>
+                            <input id="checkout-notes" name="notes" type="text" placeholder="e.g., Deliver around 7:30 PM, less spicy" data-i18n-placeholder="cart.ph_notes" class="tb-input" />
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-slatecopy mb-2" data-i18n="cart.lbl_payment">Payment Method *</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment_method" value="Cash on Delivery" checked class="peer sr-only" />
+                                    <span class="block text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-warmborder bg-cream/60 text-slatecopy peer-checked:bg-charcoal peer-checked:text-white peer-checked:border-charcoal transition-all" data-i18n="cart.pay_cod">
+                                        Cash on Delivery
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment_method" value="bKash" class="peer sr-only" />
+                                    <span class="block text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-warmborder bg-cream/60 text-slatecopy peer-checked:bg-charcoal peer-checked:text-white peer-checked:border-charcoal transition-all" data-i18n="cart.pay_bkash">
+                                        bKash
+                                    </span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payment_method" value="Nagad" class="peer sr-only" />
+                                    <span class="block text-center text-xs font-semibold py-2.5 px-2 rounded-xl border border-warmborder bg-cream/60 text-slatecopy peer-checked:bg-charcoal peer-checked:text-white peer-checked:border-charcoal transition-all" data-i18n="cart.pay_nagad">
+                                        Nagad
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button id="checkout-submit-btn" type="submit" class="btn-gold w-full py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2">
+                            <span data-i18n="cart.submit_btn">Confirm &amp; Place Order</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- =====================================================================
+         ORDER CONFIRMATION MODAL
+         ===================================================================== -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+        <div class="modal-animate bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto rounded-full bg-black p-0.5 ring-4 ring-gold/30 overflow-hidden mb-4">
+                    <img src="assets/logo.webp" alt="TasteBuzz" class="w-full h-full object-cover rounded-full" />
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span id="order-modal-badge" data-i18n="modal.reg_badge">Order Received</span>
+                </span>
+                <h3 id="order-modal-title" class="font-serif text-2xl font-bold text-charcoal mt-3" data-i18n="modal.reg_title">Thank You for Ordering!</h3>
+                <p id="order-modal-subtitle" class="text-sm text-slatecopy mt-1.5" data-i18n="modal.reg_sub">
+                    Afroza&rsquo;s home kitchen has received your order and will confirm delivery timing shortly.
+                </p>
+            </div>
+
+            <div class="mt-6 bg-cream rounded-2xl border border-warmborder p-4 space-y-2.5 text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-slatecopy" data-i18n="modal.order_id">Order ID</span>
+                    <span id="modal-order-id" class="font-mono font-bold text-charcoal">TB-0000</span>
+                </div>
+                <div id="modal-order-summary" class="text-xs text-slatecopy space-y-1 pt-2 border-t border-warmborder max-h-36 overflow-y-auto"></div>
+                <div id="modal-order-total-row" class="flex items-center justify-between pt-2 border-t border-warmborder font-bold text-charcoal">
+                    <span data-i18n="modal.total_amount">Total Amount</span>
+                    <span id="modal-order-total">&#2547; 0</span>
+                </div>
+            </div>
+
+            <div id="modal-preview-note" class="hidden mt-3 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center" data-i18n-html="modal.preview_note_html">
+                Preview Mode: Connect Supabase in <code>js/config.js</code> to save orders directly to your database.
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+                <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3 px-5 rounded-full text-sm transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.9 11.9 0 005.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42z"/>
+                    </svg>
+                    <span data-i18n="modal.wa_btn">Send Order Summary on WhatsApp</span>
+                </a>
+                <button id="close-order-modal-btn" type="button"
+                        class="w-full py-2.5 px-5 rounded-full border border-warmborder text-sm font-semibold text-charcoal hover:bg-cream transition-colors" data-i18n="modal.back_btn">
+                    Back to TasteBuzz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Supabase JS v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- TasteBuzz Config, Client, Bilingual i18n & Storefront Logic -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
