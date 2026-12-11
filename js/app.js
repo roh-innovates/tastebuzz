@@ -492,8 +492,13 @@
         modalWhatsappBtn: document.getElementById('modal-whatsapp-btn'),
         closeOrderModalBtn: document.getElementById('close-order-modal-btn'),
         toastContainer: document.getElementById('toast-container'),
-        footerYear: document.getElementById('footer-year')
+        footerYear: document.getElementById('footer-year'),
+        scrollProgressBar: document.getElementById('scroll-progress-bar'),
+        scrollTopBtn: document.getElementById('scroll-top-btn')
     };
+
+    let revealObserver = null;
+    let scrollRafPending = false;
 
     // =========================================================================
     // INITIALIZATION
@@ -507,9 +512,99 @@
         localizeCategoryPills();
         hydrateWhatsAppLinks();
         bindGlobalEvents();
+        initScrollAnimations();
+        updateScrollUI();
         renderCartUI();
         loadMenuItems();
     });
+
+    // =========================================================================
+    // SCROLL-REVEAL, ACTIVE NAV & READING PROGRESS ANIMATIONS
+    // =========================================================================
+    function initScrollAnimations() {
+        document.documentElement.classList.add('tb-anim-ready');
+
+        if ('IntersectionObserver' in window) {
+            revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+            );
+            observeRevealElements(document);
+
+            // Track active section for golden navbar underline
+            const sections = ['home', 'menu', 'custom-cakes', 'story', 'reviews']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+            const navLinks = Array.from(document.querySelectorAll('.nav-link-editorial'));
+
+            if (sections.length && navLinks.length) {
+                const sectionObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                const activeHref = `#${entry.target.id}`;
+                                navLinks.forEach((link) => {
+                                    link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
+                                });
+                            }
+                        });
+                    },
+                    { rootMargin: '-38% 0px -52% 0px', threshold: 0 }
+                );
+                sections.forEach((sec) => sectionObserver.observe(sec));
+            }
+        } else {
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach((node) => {
+                node.classList.add('is-visible');
+            });
+        }
+    }
+
+    function observeRevealElements(root = document) {
+        const targets = root.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        if (!revealObserver) {
+            targets.forEach((node) => node.classList.add('is-visible'));
+            return;
+        }
+        targets.forEach((node) => {
+            if (!node.classList.contains('is-visible')) {
+                revealObserver.observe(node);
+            }
+        });
+    }
+
+    function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+        if (el.navbar) {
+            el.navbar.classList.toggle('navbar-scrolled', scrollTop > 16);
+        }
+        if (el.scrollProgressBar) {
+            el.scrollProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+        if (el.scrollTopBtn) {
+            el.scrollTopBtn.classList.toggle('is-shown', scrollTop > 460);
+        }
+    }
+
+    function pulseCartBadge() {
+        [el.cartCountBadge, el.mobileCartCount].forEach((badge) => {
+            if (!badge) return;
+            badge.classList.remove('badge-pop');
+            // Force reflow so rapid clicks re-trigger the spring pop
+            void badge.offsetWidth;
+            badge.classList.add('badge-pop');
+        });
+    }
 
     // =========================================================================
     // TOAST NOTIFICATIONS
@@ -689,7 +784,7 @@
                 const localized = getDishText(item);
 
                 return `
-                    <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl border border-warmborder p-5 sm:p-8 lg:p-10 shadow-[0_18px_45px_-28px_rgba(24,24,27,0.14)] fade-in-up">
+                    <article class="reveal editorial-card-hover grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-3xl border border-warmborder p-5 sm:p-8 lg:p-10 shadow-[0_18px_45px_-28px_rgba(24,24,27,0.14)]" style="--reveal-delay: ${idx * 100}ms">
                         <div class="lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}">
                             <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-cream-deep border border-warmborder/60 relative">
                                 ${renderDishMedia(item, 'hover:scale-105 transition-transform duration-700')}
@@ -729,6 +824,8 @@
                 `;
             })
             .join('');
+
+        observeRevealElements(el.featuredContainer);
     }
 
     // =========================================================================
@@ -798,11 +895,12 @@
         el.menuEmptyState?.classList.add('hidden');
 
         el.menuGrid.innerHTML = visibleItems
-            .map((item) => {
+            .map((item, idx) => {
                 const qty = getCartQuantity(item.id);
                 const localized = getDishText(item);
+                const staggerDelay = Math.min(idx, 11) * 45;
                 return `
-                    <article class="food-card rounded-2xl overflow-hidden flex flex-col justify-between fade-in-up">
+                    <article class="food-card card-stagger rounded-2xl overflow-hidden flex flex-col justify-between" style="--card-delay: ${staggerDelay}ms">
                         <div>
                             <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                                 ${renderDishMedia(item, 'food-card-img')}
@@ -939,6 +1037,7 @@
         saveCart();
         syncCardActionButtons(itemId);
         renderCartUI();
+        pulseCartBadge();
         showToast(t('toast.added', { name: getDishText(item).name }), 'success');
     }
 
@@ -954,6 +1053,7 @@
         saveCart();
         syncCardActionButtons(itemId);
         renderCartUI();
+        if (delta > 0) pulseCartBadge();
     }
 
     function removeFromCart(itemId) {
@@ -1366,8 +1466,9 @@
             });
         });
 
-        // Re-render dynamic storefront regions whenever language switches
+        // Re-render dynamic storefront regions with a subtle cross-fade on language switch
         window.addEventListener('tastebuzz:langchange', (e) => {
+            document.body.classList.add('lang-transition');
             localizeCategoryPills();
             updateSourceBadge(state.usingLiveSupabase);
             renderFeaturedSpotlight();
@@ -1377,20 +1478,31 @@
             if (state.lastModalContext && !el.orderModal?.classList.contains('hidden')) {
                 openOrderConfirmationModal(state.lastModalContext);
             }
+            requestAnimationFrame(() => {
+                setTimeout(() => document.body.classList.remove('lang-transition'), 120);
+            });
             if (e.detail && e.detail.announce) {
                 showToast(t('toast.lang_switched'), 'info');
             }
         });
 
-        // Navbar scroll shadow
+        // Navbar scroll shadow, reading progress hairline & Back-to-Top toggle
         window.addEventListener(
             'scroll',
             () => {
-                if (!el.navbar) return;
-                el.navbar.classList.toggle('navbar-scrolled', window.scrollY > 16);
+                if (scrollRafPending) return;
+                scrollRafPending = true;
+                requestAnimationFrame(() => {
+                    updateScrollUI();
+                    scrollRafPending = false;
+                });
             },
             { passive: true }
         );
+
+        el.scrollTopBtn?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
         // Mobile Nav Menu Toggle
         el.mobileMenuToggle?.addEventListener('click', () => {

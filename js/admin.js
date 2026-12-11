@@ -52,6 +52,7 @@
         // Header & Stats
         adminUserEmail: document.getElementById('admin-user-email'),
         refreshDataBtn: document.getElementById('refresh-data-btn'),
+        refreshDataIcon: document.getElementById('refresh-data-icon'),
         logoutBtn: document.getElementById('admin-logout-btn'),
         statTotalOrders: document.getElementById('stat-total-orders'),
         statOrdersSub: document.getElementById('stat-orders-sub'),
@@ -182,7 +183,14 @@
             showToast('Welcome back to TasteBuzz Admin!', 'success');
         } catch (err) {
             console.error('Login error:', err);
-            showLoginError(err.message || 'Invalid email or password. Please try again.');
+            const rawMsg = String(err && err.message ? err.message : '');
+            if (rawMsg.toLowerCase().includes('failed to fetch') || rawMsg.toLowerCase().includes('networkerror')) {
+                showLoginError(
+                    'Cannot connect to Supabase ("Failed to fetch"). Please check your internet connection, or open your Supabase Dashboard to make sure the free-tier "tastebuzz" project is not paused (Supabase pauses free projects after 7 days of inactivity).'
+                );
+            } else {
+                showLoginError(rawMsg || 'Invalid email or password. Please try again.');
+            }
         } finally {
             setButtonLoading(el.loginSubmitBtn, false, 'Sign In to Kitchen Dashboard');
         }
@@ -212,6 +220,7 @@
     async function loadAllDashboardData(showFeedback = false) {
         if (!client || !state.session) return;
 
+        el.refreshDataIcon?.classList.add('is-spinning');
         try {
             const [ordersRes, menuRes] = await Promise.all([
                 client.from('orders').select('*').order('created_at', { ascending: false }),
@@ -234,6 +243,8 @@
         } catch (err) {
             console.error('Dashboard fetch error:', err);
             showToast(`Could not load data: ${err.message || 'Check RLS policies'}`, 'error');
+        } finally {
+            el.refreshDataIcon?.classList.remove('is-spinning');
         }
     }
 
@@ -297,8 +308,9 @@
         }
 
         el.ordersContainer.innerHTML = filtered
-            .map((order) => {
+            .map((order, idx) => {
                 const isCustomCake = order.order_type === 'custom_cake';
+                const staggerDelay = Math.min(idx, 8) * 45;
                 const items = Array.isArray(order.items) ? order.items : [];
                 const statusOptions = ORDER_STATUSES.map(
                     (st) => `<option value="${escapeHtml(st)}" ${order.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`
@@ -342,7 +354,7 @@
                     `;
 
                 return `
-                    <article class="bg-white rounded-2xl border border-warmborder p-5 sm:p-6 shadow-sm space-y-4">
+                    <article class="card-stagger editorial-card-hover bg-white rounded-2xl border border-warmborder p-5 sm:p-6 shadow-sm space-y-4" style="--card-delay: ${staggerDelay}ms">
                         <!-- Top Row: Order Number, Badges, Timestamp & Inline Status Dropdown -->
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-warmborder">
                             <div class="flex flex-wrap items-center gap-2.5">
@@ -505,8 +517,9 @@
         }
 
         el.adminMenuGrid.innerHTML = filtered
-            .map((item) => {
+            .map((item, idx) => {
                 const hasImg = item.image_url && item.image_url.trim().length > 0;
+                const staggerDelay = Math.min(idx, 11) * 40;
                 const imgBlock = hasImg
                     ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
                        <div class="hidden w-full h-full dish-fallback-canvas flex items-center justify-center text-xs font-medium text-slatecopy">Image failed to load</div>`
@@ -516,9 +529,9 @@
                        </div>`;
 
                 return `
-                    <article class="bg-white rounded-2xl border border-warmborder overflow-hidden flex flex-col justify-between shadow-sm ${
+                    <article class="card-stagger food-card bg-white rounded-2xl border border-warmborder overflow-hidden flex flex-col justify-between shadow-sm ${
                         item.is_available ? '' : 'opacity-75'
-                    }">
+                    }" style="--card-delay: ${staggerDelay}ms">
                         <div>
                             <div class="aspect-[4/3] bg-cream-deep relative overflow-hidden">
                                 ${imgBlock}
@@ -782,13 +795,22 @@
         el.tabPanelOrders?.classList.toggle('hidden', !isOrders);
         el.tabPanelMenu?.classList.toggle('hidden', isOrders);
 
+        const activePanel = isOrders ? el.tabPanelOrders : el.tabPanelMenu;
+        if (activePanel) {
+            activePanel.classList.remove('tab-fade-in');
+            void activePanel.offsetWidth;
+            activePanel.classList.add('tab-fade-in');
+        }
+
         el.tabBtnOrders?.classList.toggle('bg-charcoal', isOrders);
         el.tabBtnOrders?.classList.toggle('text-white', isOrders);
         el.tabBtnOrders?.classList.toggle('text-slatecopy', !isOrders);
+        el.tabBtnOrders?.classList.toggle('hover:text-charcoal', !isOrders);
 
         el.tabBtnMenu?.classList.toggle('bg-charcoal', !isOrders);
         el.tabBtnMenu?.classList.toggle('text-white', !isOrders);
         el.tabBtnMenu?.classList.toggle('text-slatecopy', isOrders);
+        el.tabBtnMenu?.classList.toggle('hover:text-charcoal', isOrders);
     }
 
     function setButtonLoading(btn, isLoading, labelText) {

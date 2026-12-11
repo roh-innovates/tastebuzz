@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TasteBuzz — Where Every Meal Feels Like Home | Online Home Kitchen in Shibganj</title>
     <meta name="description" content="TasteBuzz is a 100% online homemade food delivery and custom cake home kitchen in Shibganj, Bangladesh, cooked with love by Afroza Rahman Chowdhury." />
-    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="icon" type="image/webp" href="assets/logo.webp" />
 
     <!-- Google Fonts: Playfair Display, Plus Jakarta Sans + Bangla (Noto Serif Bengali & Hind Siliguri) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,11 +92,11 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slatecopy">
-                    <a href="#home" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.home">Home</a>
-                    <a href="#menu" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.menu">Menu</a>
-                    <a href="#custom-cakes" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.cakes">Custom Cakes</a>
-                    <a href="#story" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.story">Our Story</a>
-                    <a href="#reviews" class="hover:text-charcoal transition-colors relative py-1" data-i18n="nav.reviews">Reviews</a>
+                    <a href="#home" class="nav-link-editorial hover:text-charcoal transition-colors py-1" data-i18n="nav.home">Home</a>
+                    <a href="#menu" class="nav-link-editorial hover:text-charcoal transition-colors py-1" data-i18n="nav.menu">Menu</a>
+                    <a href="#custom-cakes" class="nav-link-editorial hover:text-charcoal transition-colors py-1" data-i18n="nav.cakes">Custom Cakes</a>
+                    <a href="#story" class="nav-link-editorial hover:text-charcoal transition-colors py-1" data-i18n="nav.story">Our Story</a>
+                    <a href="#reviews" class="nav-link-editorial hover:text-charcoal transition-colors py-1" data-i18n="nav.reviews">Reviews</a>
                 </nav>
 
                 <!-- Language Switcher, Cart Trigger & Mobile Menu Button -->
@@ -131,7 +131,7 @@
         </div>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-warmborder shadow-lg">
+        <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-warmborder shadow-lg mobile-drawer-animate">
             <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-3 text-base font-medium text-charcoal">
                 <a href="#home" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.home">Home</a>
                 <a href="#menu" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.menu">Menu</a>
@@ -139,6 +139,11 @@
                 <a href="#story" class="mobile-nav-link py-2 border-b border-warmborder/60" data-i18n="nav.story">Our Story</a>
                 <a href="#reviews" class="mobile-nav-link py-2" data-i18n="nav.reviews">Reviews</a>
             </nav>
+        </div>
+
+        <!-- Golden Editorial Scroll Reading Progress Bar -->
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
         </div>
     </header>
 
@@ -151,22 +156,22 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     <!-- Left Editorial Typography -->
                     <div class="lg:col-span-6 space-y-6">
-                        <div class="editorial-eyebrow" data-i18n="hero.eyebrow">100% Online Home Kitchen &bull; Shibganj</div>
+                        <div class="editorial-eyebrow hero-enter" style="--hero-delay: 40ms" data-i18n="hero.eyebrow">100% Online Home Kitchen &bull; Shibganj</div>
 
-                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-bold text-charcoal leading-[1.12] tracking-tight" data-i18n-html="hero.title_html">
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-bold text-charcoal leading-[1.12] tracking-tight hero-enter" style="--hero-delay: 110ms" data-i18n-html="hero.title_html">
                             Where Every Meal <span class="italic font-semibold text-amberhover">Feels Like Home</span>
                         </h1>
 
-                        <p class="font-serif italic text-lg sm:text-xl text-charcoal/85" data-i18n="hero.subtagline">
+                        <p class="font-serif italic text-lg sm:text-xl text-charcoal/85 hero-enter" style="--hero-delay: 170ms" data-i18n="hero.subtagline">
                             &ldquo;Homemade food cooked with love&rdquo;
                         </p>
 
-                        <p class="text-slatecopy text-base sm:text-lg leading-relaxed max-w-xl" data-i18n-html="hero.intro_html">
+                        <p class="text-slatecopy text-base sm:text-lg leading-relaxed max-w-xl hero-enter" style="--hero-delay: 230ms" data-i18n-html="hero.intro_html">
                             Freshly prepared Bangladeshi homestyle platters, comforting evening snacks, traditional pithas, and bespoke celebration cakes &mdash; cooked to order in <strong class="font-semibold text-charcoal">Afroza Rahman Chowdhury&rsquo;s</strong> home kitchen and delivered straight to your doorstep across Shibganj.
                         </p>
 
                         <!-- Dual CTAs -->
-                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <div class="flex flex-wrap items-center gap-4 pt-2 hero-enter" style="--hero-delay: 290ms">
                             <a href="#menu" class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm sm:text-base shadow-sm">
                                 <span data-i18n="hero.cta_menu">Explore Menu</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -179,7 +184,7 @@
                         </div>
 
                         <!-- Editorial Kitchen Promises -->
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-warmborder max-w-lg">
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-warmborder max-w-lg hero-enter" style="--hero-delay: 360ms">
                             <div>
                                 <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal" data-i18n="hero.stat1_val">100%</p>
                                 <p class="text-xs text-slatecopy mt-0.5 leading-snug" data-i18n="hero.stat1_lbl">Online Home Delivery</p>
@@ -197,16 +202,16 @@
 
                     <!-- Right Photography-First Composition -->
                     <div class="lg:col-span-6 relative">
-                        <div class="relative rounded-3xl overflow-hidden bg-white p-2.5 sm:p-3 border border-warmborder shadow-[0_24px_60px_-25px_rgba(24,24,27,0.22)]">
+                        <div class="hero-dish-frame hero-enter relative rounded-3xl overflow-hidden bg-white p-2.5 sm:p-3 border border-warmborder shadow-[0_24px_60px_-25px_rgba(24,24,27,0.22)]" style="--hero-delay: 180ms">
                             <div class="aspect-[4/3] sm:aspect-[1/1] lg:aspect-[5/4] rounded-2xl overflow-hidden bg-cream-deep">
                                 <img src="assets/largeMorogPolaw.webp"
                                      alt="Homemade Royal Morog Polao platter with chicken roast, shami kababs, boiled eggs, and fried onions by TasteBuzz"
-                                     class="w-full h-full object-cover" />
+                                     class="hero-dish-img w-full h-full object-cover" />
                             </div>
                         </div>
 
                         <!-- Subtle Editorial Floating Dish Inset -->
-                        <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-sm border border-warmborder rounded-2xl p-3 pr-5 shadow-xl absolute -bottom-5 -left-5 max-w-xs">
+                        <div class="hero-float-card hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-sm border border-warmborder rounded-2xl p-3 pr-5 shadow-xl absolute -bottom-5 -left-5 max-w-xs">
                             <img src="assets/morogPolawPlatters.webp"
                                  alt="Family Morog Polao and Egg Roast sharing platters"
                                  class="w-16 h-16 rounded-xl object-cover shrink-0 border border-warmborder" />
@@ -226,7 +231,7 @@
              ===================================================================== -->
         <section class="py-14 sm:py-20 border-t border-warmborder/80 bg-white/60">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                     <div>
                         <div class="editorial-eyebrow mb-3" data-i18n="cat.eyebrow">Browse the Kitchen</div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="cat.title">Explore by Category</h2>
@@ -239,7 +244,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Category 1: Homestyle Meals -->
                     <button type="button" data-category-card="Homestyle Meals"
-                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                            style="--reveal-delay: 0ms"
+                            class="reveal category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
                         <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                             <img src="assets/khichuriPlatter.webp" alt="Homestyle Bengali Bhuna Khichuri and Meat Platter"
                                  loading="lazy" class="w-full h-full object-cover" />
@@ -261,7 +267,8 @@
 
                     <!-- Category 2: Fast Food & Snacks -->
                     <button type="button" data-category-card="Fast Food & Snacks"
-                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                            style="--reveal-delay: 80ms"
+                            class="reveal category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
                         <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                             <img src="assets/pizza2.webp" alt="Homemade Pepperoni and Chicken Cheese Pizza"
                                  loading="lazy" class="w-full h-full object-cover" />
@@ -283,7 +290,8 @@
 
                     <!-- Category 3: Custom Cakes -->
                     <button type="button" data-category-card="Custom Cakes"
-                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                            style="--reveal-delay: 160ms"
+                            class="reveal category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
                         <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                             <img src="assets/cake7.webp" alt="Hand-piped Purple Rosette Custom Celebration Cake"
                                  loading="lazy" class="w-full h-full object-cover" />
@@ -305,7 +313,8 @@
 
                     <!-- Category 4: Desserts & Pithas -->
                     <button type="button" data-category-card="Desserts & Pithas"
-                            class="category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
+                            style="--reveal-delay: 240ms"
+                            class="reveal category-card group text-left rounded-2xl bg-white focus:outline-none focus:ring-2 focus:ring-gold">
                         <div class="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                             <img src="assets/caramelEggPudding.webp" alt="Glossy Homemade Caramel Egg Pudding"
                                  loading="lazy" class="w-full h-full object-cover" />
@@ -333,7 +342,7 @@
              ===================================================================== -->
         <section id="featured" class="py-16 sm:py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
                     <div class="editorial-eyebrow-center mb-3" data-i18n="spot.eyebrow">Chef&rsquo;s Editorial Picks</div>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="spot.title">House Favorite Spotlight</h2>
                     <p class="text-slatecopy text-sm sm:text-base mt-3 leading-relaxed" data-i18n="spot.subtitle">
@@ -363,7 +372,7 @@
         <section id="menu" class="py-16 sm:py-24 bg-white border-y border-warmborder">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
                         <div class="editorial-eyebrow mb-3" data-i18n="menu.eyebrow">Freshly Prepared Online Menu</div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="menu.title">Order From Our Home Kitchen</h2>
@@ -473,7 +482,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                     <!-- Left: Bespoke Bakery Intro & Real Cake Portfolio Gallery -->
-                    <div class="lg:col-span-6 space-y-6">
+                    <div class="reveal-left lg:col-span-6 space-y-6">
                         <div class="editorial-eyebrow" data-i18n="cake.eyebrow">Bespoke Home Bakery</div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" data-i18n="cake.title">
                             Custom Celebration Cakes, Baked Fresh for Your Moment
@@ -530,7 +539,7 @@
                     </div>
 
                     <!-- Right: Custom Cake Pre-Order Form -->
-                    <div class="lg:col-span-6">
+                    <div class="reveal-right lg:col-span-6" style="--reveal-delay: 120ms">
                         <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 lg:p-9 shadow-[0_20px_50px_-28px_rgba(24,24,27,0.16)]">
                             <div class="pb-5 mb-6 border-b border-warmborder">
                                 <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="cake.form_title">Custom Cake Pre-Order Inquiry</h3>
@@ -602,19 +611,19 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <!-- Editorial Portrait -->
-                    <div class="lg:col-span-5 relative">
+                    <div class="reveal-left lg:col-span-5 relative">
                         <div class="rounded-3xl overflow-hidden bg-cream p-3 border border-warmborder shadow-[0_24px_55px_-28px_rgba(24,24,27,0.22)]">
-                            <div class="aspect-square rounded-2xl overflow-hidden bg-cream-deep">
+                            <div class="aspect-square rounded-2xl overflow-hidden bg-cream-deep group">
                                 <img src="assets/headCook.webp"
                                      alt="Afroza Rahman Chowdhury, home chef and baker behind TasteBuzz in Shibganj"
                                      loading="lazy"
-                                     class="w-full h-full object-cover object-top" />
+                                     class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                             </div>
                         </div>
 
-                        <!-- Brand Seal Emblem (uses assets/logo.png) -->
-                        <div class="flex items-center gap-3 bg-white border border-warmborder rounded-2xl px-4 py-3 shadow-lg absolute -bottom-5 right-4 sm:-right-4">
-                            <img src="assets/logo.png" alt="TasteBuzz Official Home Kitchen Seal" class="w-11 h-11 rounded-full object-contain bg-cream p-0.5 border border-warmborder shrink-0" />
+                        <!-- Brand Seal Emblem -->
+                        <div class="editorial-card-hover flex items-center gap-3 bg-white border border-warmborder rounded-2xl px-4 py-3 shadow-lg absolute -bottom-5 right-4 sm:-right-4">
+                            <img src="assets/logo.webp" alt="TasteBuzz Official Home Kitchen Seal" loading="lazy" class="w-11 h-11 rounded-full object-cover bg-black p-0.5 ring-2 ring-gold/50 shrink-0" />
                             <div>
                                 <p class="font-serif text-sm font-bold text-charcoal leading-tight" data-i18n="story.chef_name">Afroza Rahman Chowdhury</p>
                                 <p class="text-[11px] text-slatecopy" data-i18n="story.chef_role">Founder, Home Chef &amp; Baker</p>
@@ -623,7 +632,7 @@
                     </div>
 
                     <!-- Editorial Kitchen Story -->
-                    <div class="lg:col-span-7 space-y-6 pt-4 lg:pt-0">
+                    <div class="reveal-right lg:col-span-7 space-y-6 pt-4 lg:pt-0" style="--reveal-delay: 100ms">
                         <div class="editorial-eyebrow" data-i18n="story.eyebrow">Meet the Home Kitchen</div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal leading-tight" data-i18n="story.title">
                             Cooked with Love by Afroza Rahman Chowdhury
@@ -640,7 +649,7 @@
 
                         <!-- Editorial Pillars -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                            <div class="reveal editorial-card-hover p-4 rounded-2xl bg-cream border border-warmborder" style="--reveal-delay: 0ms">
                                 <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -649,7 +658,7 @@
                                 <h3 class="font-serif text-base font-bold text-charcoal" data-i18n="story.b1_title">Home-Grade Hygiene</h3>
                                 <p class="text-xs text-slatecopy mt-1 leading-relaxed" data-i18n="story.b1_desc">Prepared in a spotless family kitchen with strict cleanliness at every step.</p>
                             </div>
-                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                            <div class="reveal editorial-card-hover p-4 rounded-2xl bg-cream border border-warmborder" style="--reveal-delay: 90ms">
                                 <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -658,7 +667,7 @@
                                 <h3 class="font-serif text-base font-bold text-charcoal" data-i18n="story.b2_title">Made-to-Order Only</h3>
                                 <p class="text-xs text-slatecopy mt-1 leading-relaxed" data-i18n="story.b2_desc">Zero stale display food &mdash; cooked fresh when your online order comes in.</p>
                             </div>
-                            <div class="p-4 rounded-2xl bg-cream border border-warmborder">
+                            <div class="reveal editorial-card-hover p-4 rounded-2xl bg-cream border border-warmborder" style="--reveal-delay: 180ms">
                                 <div class="w-9 h-9 rounded-full bg-gold/20 text-amberhover flex items-center justify-center mb-3">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -678,7 +687,7 @@
              ===================================================================== -->
         <section id="reviews" class="py-16 sm:py-24 bg-cream">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-14">
                     <div class="editorial-eyebrow-center mb-3" data-i18n="rev.eyebrow">Customer Love</div>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="rev.title">What Shibganj Families Say</h2>
                     <p class="text-slatecopy text-sm sm:text-base mt-3" data-i18n="rev.subtitle">
@@ -688,7 +697,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Review 1: Sadia Nipa -->
-                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                    <article class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm" style="--reveal-delay: 0ms">
                         <div>
                             <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
                                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
@@ -707,7 +716,7 @@
                     </article>
 
                     <!-- Review 2: Anika Tabassum -->
-                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                    <article class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm" style="--reveal-delay: 80ms">
                         <div>
                             <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
                                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
@@ -726,7 +735,7 @@
                     </article>
 
                     <!-- Review 3: Verified Pizza Review -->
-                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+                    <article class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm" style="--reveal-delay: 160ms">
                         <div>
                             <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
                                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
@@ -745,7 +754,7 @@
                     </article>
 
                     <!-- Review 4: Mehedi Hassan -->
-                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm lg:col-span-1">
+                    <article class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm lg:col-span-1" style="--reveal-delay: 80ms">
                         <div>
                             <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
                                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
@@ -764,7 +773,7 @@
                     </article>
 
                     <!-- Review 5: Imtiaz Ahmmed -->
-                    <article class="bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm md:col-span-1 lg:col-span-2">
+                    <article class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-6 sm:p-7 flex flex-col justify-between shadow-sm md:col-span-1 lg:col-span-2" style="--reveal-delay: 160ms">
                         <div>
                             <div class="flex items-center gap-1 text-gold mb-4" aria-label="5 out of 5 stars">
                                 <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
@@ -790,14 +799,14 @@
              ===================================================================== -->
         <section class="py-16 sm:py-20 bg-cream-deep border-t border-warmborder">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-xl mx-auto mb-12">
+                <div class="reveal text-center max-w-xl mx-auto mb-12">
                     <div class="editorial-eyebrow-center mb-3" data-i18n="how.eyebrow">Simple &amp; 100% Online</div>
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal" data-i18n="how.title">How Online Ordering Works</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Step 1 -->
-                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                    <div class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-7 relative" style="--reveal-delay: 0ms">
                         <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s1_num">01</span>
                         <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s1_title">Pick Your Dishes</h3>
                         <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s1_desc">
@@ -805,7 +814,7 @@
                         </p>
                     </div>
                     <!-- Step 2 -->
-                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                    <div class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-7 relative" style="--reveal-delay: 100ms">
                         <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s2_num">02</span>
                         <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s2_title">Place Your Order Online</h3>
                         <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s2_desc">
@@ -813,7 +822,7 @@
                         </p>
                     </div>
                     <!-- Step 3 -->
-                    <div class="bg-white rounded-2xl border border-warmborder p-7 relative">
+                    <div class="reveal editorial-card-hover bg-white rounded-2xl border border-warmborder p-7 relative" style="--reveal-delay: 200ms">
                         <span class="font-serif text-4xl font-bold text-gold/70 leading-none" data-i18n="how.s3_num">03</span>
                         <h3 class="font-serif text-xl font-bold text-charcoal mt-4" data-i18n="how.s3_title">Freshly Cooked at Home &amp; Delivered to Your Door</h3>
                         <p class="text-sm text-slatecopy mt-2 leading-relaxed" data-i18n="how.s3_desc">
@@ -914,7 +923,7 @@
     <!-- =====================================================================
          MOBILE FLOATING CART BAR (Visible on small screens when cart > 0)
          ===================================================================== -->
-    <div id="mobile-cart-bar" class="hidden sm:hidden fixed bottom-4 inset-x-4 z-30">
+    <div id="mobile-cart-bar" class="hidden sm:hidden fixed bottom-4 inset-x-4 z-30 fade-in-up">
         <button id="mobile-cart-bar-btn" type="button"
                 class="w-full btn-charcoal rounded-full px-5 py-3.5 shadow-2xl flex items-center justify-between text-sm">
             <span class="flex items-center gap-2.5">
@@ -924,6 +933,14 @@
             <span id="mobile-cart-total" class="font-bold text-gold">&#2547; 0</span>
         </button>
     </div>
+
+    <!-- Subtle Back-to-Top Floating Button -->
+    <button id="scroll-top-btn" type="button" aria-label="Back to top"
+            class="scroll-top-btn fixed bottom-20 sm:bottom-6 right-5 z-30 w-11 h-11 rounded-full bg-charcoal/95 hover:bg-gold text-gold hover:text-charcoal border border-zinc-700 hover:border-gold shadow-xl flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
 
     <!-- =====================================================================
          7. SLIDE-OVER CART & ONLINE CHECKOUT DRAWER
